@@ -1,0 +1,219 @@
+@use "../styles/mixins" as m;
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.themeSlot {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+.card {
+  @include m.card;
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 34px;
+  box-shadow: var(--shadow-md);
+  z-index: 1;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+
+  .brandMark {
+    @include m.brand-mark(32px);
+    font-size: 0.85rem;
+  }
+
+  .brandName {
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+.title {
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label {
+    @include m.field-label;
+  }
+
+  .input {
+    @include m.text-input;
+  }
+
+  .inputInvalid {
+    border-color: var(--danger);
+
+    &:focus {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+  }
+}
+
+.fieldError {
+  font-size: 0.78rem;
+  color: var(--danger);
+  line-height: 1.4;
+}
+
+// Password input with inline show/hide toggle
+.passwordWrap {
+  position: relative;
+
+  .input {
+    padding-right: 44px;
+  }
+}
+
+.eyeButton {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+
+  &:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+// Captcha: challenge image + refresh + answer input
+.captchaRow {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+
+  .input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.captchaBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--foreground);
+  overflow: hidden;
+
+  svg {
+    display: block;
+  }
+}
+
+.captchaRefresh {
+  width: 40px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.35s ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    transform: rotate(180deg);
+  }
+}
+
+.alert {
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.submit {
+  @include m.primary-btn;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.switchLine {
+  margin-top: 26px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switchLink {
+  font-weight: 600;
+  color: var(--accent);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

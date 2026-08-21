@@ -1,0 +1,23 @@
+# Keep secrets and local artifacts out of the build context
+.git
+.env
+*.md
+
+# Python
+.venv
+**/__pycache__
+**/*.pyc
+backend/db
+staticfiles
+backend/staticfiles
+
+# Node / Next.js
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# IDE / OS
+.idea
+.vscode
+Thumbs.db
+.DS_Store

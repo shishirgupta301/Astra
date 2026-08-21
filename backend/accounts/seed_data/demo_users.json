@@ -1,0 +1,57 @@
+[
+  {
+    "username": "demo",
+    "email": "demo@astra.dev",
+    "password": "Demo!Pass123",
+    "first_name": "Demo",
+    "last_name": "User",
+    "profile": {
+      "telegram_chat_id": "100200300",
+      "phone_number": "+911234567890"
+    }
+  },
+  {
+    "username": "jane",
+    "email": "jane@astra.dev",
+    "password": "Jane!Pass123",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "profile": {
+      "telegram_chat_id": "",
+      "phone_number": "+19876543210"
+    }
+  },
+  {
+    "username": "alex",
+    "email": "alex@astra.dev",
+    "password": "Alex!Pass123",
+    "first_name": "Alex",
+    "last_name": "Kumar",
+    "profile": {
+      "telegram_chat_id": "555000111",
+      "phone_number": ""
+    }
+  },
+  {
+    "username": "mia",
+    "email": "mia@astra.dev",
+    "password": "Mia!Pass123",
+    "first_name": "Mia",
+    "last_name": "Chen",
+    "profile": {
+      "telegram_chat_id": "",
+      "phone_number": "+441234567890"
+    }
+  },
+  {
+    "username": "raj",
+    "email": "raj@astra.dev",
+    "password": "Raj!Pass123",
+    "first_name": "Raj",
+    "last_name": "Patel",
+    "profile": {
+      "telegram_chat_id": "777888999",
+      "phone_number": "+919812345678"
+    }
+  }
+]

@@ -1,0 +1,308 @@
+@use "../../styles/mixins" as m;
+
+// ============================================
+// Dashboard shell: sliding sidebar + topbar
+// ============================================
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  transition: width 0.25s ease, background-color 0.25s ease;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.expanded {
+  width: 248px;
+}
+
+.collapsed {
+  width: 72px;
+}
+
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+
+  .brandMark {
+    @include m.brand-mark(36px);
+    font-size: 0.95rem;
+  }
+}
+
+.brandName {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  flex: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--surface-2);
+    color: var(--foreground);
+  }
+}
+
+.navItemActive {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapsed {
+  .label,
+  .brandName,
+  .sidebarFooterLabel {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.sidebarFooter {
+  padding: 12px 10px;
+  border-top: 1px solid var(--border);
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.hamburger {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    color: var(--accent);
+  }
+}
+
+.pageTitle {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.userChip {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.avatar {
+  @include m.brand-mark(32px);
+  border-radius: 50%;
+  font-size: 0.76rem;
+}
+
+.main {
+  padding: 30px 24px 52px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.loadingScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+// ============================================
+// Shared page content
+// ============================================
+.heading {
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+
+.subheading {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.panel {
+  @include m.card;
+  @include m.panel-hover;
+  padding: 22px;
+}
+
+.panelLabel {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0 0 9px;
+}
+
+.panelValue {
+  font-size: 1rem;
+  font-weight: 550;
+  margin: 0;
+  word-break: break-all;
+}
+
+.formCard {
+  @include m.card;
+  max-width: 540px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label {
+    @include m.field-label;
+  }
+
+  .input {
+    @include m.text-input;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.saveButton {
+  @include m.primary-btn;
+  width: 100%;
+}
+
+.successNote {
+  color: var(--success);
+  font-size: 0.86rem;
+}
+
+.errorNote {
+  color: var(--danger);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .expanded {
+    position: fixed;
+    box-shadow: var(--shadow-md);
+  }
+}

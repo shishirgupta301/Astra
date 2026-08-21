@@ -1,0 +1,200 @@
+@use "../styles/mixins" as m;
+
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+// Decorative gradient orbs
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbOne {
+  width: 480px;
+  height: 480px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(91, 95, 241, 0.55), transparent 70%);
+}
+
+.orbTwo {
+  width: 420px;
+  height: 420px;
+  top: 10%;
+  right: -140px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.45), transparent 70%);
+}
+
+.nav,
+.hero,
+.features,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.nav {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  .brandMark {
+    @include m.brand-mark(36px);
+    font-size: 0.95rem;
+  }
+}
+
+.navActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  a {
+    @include m.ghost-btn;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 0.88rem;
+  }
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 800px;
+  gap: 22px;
+  padding: 72px 0;
+}
+
+.badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+
+.title {
+  font-size: clamp(2.4rem, 6vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.titleAccent {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+  max-width: 580px;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  .primary {
+    @include m.primary-btn;
+  }
+
+  .ghost {
+    @include m.ghost-btn;
+  }
+}
+
+.features {
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  padding-bottom: 88px;
+}
+
+.card {
+  @include m.card;
+  @include m.panel-hover;
+  padding: 24px;
+  text-align: left;
+}
+
+.cardIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.cardTitle {
+  font-size: 0.97rem;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+
+.cardText {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.footer {
+  width: 100%;
+  max-width: 1080px;
+  border-top: 1px solid var(--border);
+  padding: 22px 0 30px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
